@@ -262,7 +262,7 @@ def verdict_line(report: Json) -> str:
 
 def decider(brief: list[str] | None, spec: list[str]) -> str:
     """The person the landing brief names to decide the next step, read by the shared parser."""
-    import landing_brief  # a sibling script, vendored unchanged
+    from landing_engine import brief as landing_brief  # landing-engine, vendored unchanged
 
     try:
         return landing_brief.parse("\n".join(brief if brief is not None else spec)).decides
@@ -329,7 +329,7 @@ def scorecard(report: Json, spec: list[str], brief: list[str] | None, results: t
 
 def brief_rows(brief: list[str] | None, spec: list[str]) -> str:
     """The landing brief's parts as the shared parser read them, each with its line. Shown only when the brief parses."""
-    import landing_brief  # a sibling script, vendored unchanged
+    from landing_engine import brief as landing_brief  # landing-engine, vendored unchanged
 
     text = brief if brief is not None else spec
     try:

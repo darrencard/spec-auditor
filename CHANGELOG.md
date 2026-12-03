@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6 (2026-12-03)
+
+- The brief parser and the loop record come from landing-engine (github.com/darrencard/landing-engine, 0.1.1 at 1dd7f84), copied unchanged into `scripts/landing_engine/` by its `tools/sync.py` and pinned by sha256 in `VENDORED.json`, which moves from `scripts/` to the skill folder like the other loop skills. The `spec` key is written by the engine's `write_at`, so `--landing` still names any folder. Step 3 of the one-engine plan.
+- `scripts/landing_brief.py` stays, unused by this skill's own code: the Leader Report's Linear reader imports it as a sibling. A test checks no other script imports it.
+- No output change: the committed Acme example rebuilds byte for byte. A record for another bet or schema is still refused, now with the engine's wording.
+
 ## 0.3.5 (2026-11-27)
 
 - 12px floor: every label on the page (the header, the next step, who decides and who owns it, status lines, section labels, the figures table, owner names and due dates) renders at 12px or more. The page raises any smaller size in the vendored template and svgkit to 12px as it inlines them (was 11px), 11.5px text included; the vendored files are unchanged. A test checks no font size under 12px in the page CSS.
