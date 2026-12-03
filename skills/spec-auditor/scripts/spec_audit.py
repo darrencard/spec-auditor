@@ -60,7 +60,7 @@ import render  # noqa: E402
 import sources  # noqa: E402
 from landing_engine import brief as landing_brief  # noqa: E402  (landing-engine, vendored unchanged; see VENDORED.json)
 
-VERSION = "0.3.6"
+VERSION = "0.3.7"
 # A spec is tens of pages at most. Anything larger is not one.
 MAX_CHARS = 400_000
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")

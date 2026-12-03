@@ -37,8 +37,6 @@ AS_OF = datetime.date(2026, 11, 26)
 GOOD = FIXTURES / "acme-good-spec.md"
 GOOD_HTML = FIXTURES / "acme-good-spec-gdocs.html"
 WEAK = FIXTURES / "acme-weak-spec.md"
-# landing_brief.py is copied unchanged from product-engineering-update v0.11.0 (skills/landing-brief/scripts), kept only for from_linear.py.
-LANDING_BRIEF_SHA256 = "2d13573543c74ebe1bf001b97287287474a0ec298f34709a1bbfc643be051948"
 
 BRIEF = """# Spec
 
@@ -163,7 +161,7 @@ class Checks(unittest.TestCase):
         self.assertIn("Tokens per task", sa.parse_text(BRIEF).line(f["lines"][0]))
 
     def test_no_keyword_checks_of_its_own_for_brief_parts(self):
-        # Brief completeness has one owner, landing_brief.py: with no brief, only the brief finding speaks for its parts.
+        # Brief completeness has one owner, the brief parser: with no brief, only the brief finding speaks for its parts.
         text = "# Spec\n\n## Goals\n\n- Improve chasing.\n\n## Non-goals\n\n- None.\n\nCost: $0.04 per task.\n"
         checks = {f["check"] for f in run(text)["findings"]}
         self.assertFalse(checks & {"problem", "good", "non-goals", "cost"}, checks)
@@ -358,7 +356,6 @@ class Vendored(unittest.TestCase):
     def test_every_vendored_file_matches_its_pinned_hash(self):
         pins = json.loads((SCRIPTS.parent / "VENDORED.json").read_text(encoding="utf-8"))
         self.assertRegex(pins["commit"], r"^[0-9a-f]{40}$")
-        self.assertEqual(pins["files"]["scripts/landing_brief.py"]["sha256"], LANDING_BRIEF_SHA256)
         for rel, pin in pins["files"].items():
             digest = hashlib.sha256((SCRIPTS.parent / rel).read_bytes()).hexdigest()
             self.assertEqual(digest, pin["sha256"], f"{rel} changed. Copy it again from the Leader Report at a pinned commit and update VENDORED.json.")
@@ -372,11 +369,11 @@ class Vendored(unittest.TestCase):
         for rel, info in pin["files"].items():
             self.assertEqual(hashlib.sha256((SCRIPTS.parent / rel).read_bytes()).hexdigest(), info["sha256"], f"{rel} changed; never edit it here")
 
-    def test_only_the_collector_imports_the_old_parser_copy(self):
-        for p in SCRIPTS.glob("*.py"):
-            if p.name in ("from_linear.py", "landing_brief.py"):
-                continue
-            self.assertNotRegex(p.read_text(encoding="utf-8"), r"^\s*import landing_brief\b", p.name)
+    def test_no_parser_copy_and_the_linear_reader_uses_the_engine(self):
+        self.assertFalse((SCRIPTS / "landing_brief.py").exists(), "landing-engine's parser replaces scripts/landing_brief.py")
+        import from_linear
+
+        self.assertEqual(from_linear.landing_brief.__name__, "landing_engine.brief")
 
     def test_good_fixture_brief_is_accepted_by_landing_brief(self):
         brief = landing_brief.parse(GOOD.read_text(encoding="utf-8"))

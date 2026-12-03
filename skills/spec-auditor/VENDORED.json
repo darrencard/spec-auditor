@@ -3,14 +3,11 @@
   "commit": "366da9bfede540ec19e9164ad5ad17ce28c1d06b",
   "note": "Copied unchanged with git show <commit>:<path>. evals/test_audit.py checks every hash. To update, copy again from a new commit and change both.",
   "files": {
-    "scripts/landing_brief.py": {
-      "from": "skills/product-engineering-update/scripts/landing_brief.py",
-      "sha256": "2d13573543c74ebe1bf001b97287287474a0ec298f34709a1bbfc643be051948",
-      "kept_for": "scripts/from_linear.py, which imports it as a sibling. This skill's own code reads briefs through scripts/landing_engine/."
-    },
     "scripts/from_linear.py": {
       "from": "skills/product-engineering-update/scripts/from_linear.py",
-      "sha256": "0aea681e00c2ab15e37031d058ad4b81e5cea25c2da25a47dfc4138e481b922d"
+      "sha256": "09cbb8f9f9174f98602320e26d6813bc1397287a34968222fdb2e017cbbde14d",
+      "commit": "3f1b69ef4ab882032037d4d64923f0ca0bb66cd8",
+      "release": "v0.11.2: reads briefs with scripts/landing_engine/ when it sits beside it"
     },
     "scripts/from_notion.py": {
       "from": "skills/product-engineering-update/scripts/from_notion.py",

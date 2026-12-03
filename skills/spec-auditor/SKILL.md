@@ -4,7 +4,7 @@ description: Audits a PRD, product spec or feature spec (a Linear project, a Not
 license: MIT. See LICENSE in the repository root.
 metadata:
   author: Dacard
-  version: "0.3.6"
+  version: "0.3.7"
 ---
 
 # Spec auditor
@@ -57,7 +57,7 @@ See [references/checklist.md](references/checklist.md) for every check, what pas
 
 | Check | Pass needs |
 |---|---|
-| brief | A `Landing brief` block that `landing_brief.py` accepts. Each problem the parser lists is one hold; this skill adds no check of its own on the brief's parts |
+| brief | A `Landing brief` block that the brief parser (`scripts/landing_engine/brief.py`) accepts. Each problem the parser lists is one hold; this skill adds no check of its own on the brief's parts |
 | date | The brief's date is not before `--as-of` |
 | owner | A named person, not a team, a role alone or TBD |
 | rollout | A plan with a stage: a percentage, a flag, a cohort or a pilot |
@@ -72,7 +72,7 @@ A spec is an AI feature when its landing brief's line starts with `model call`, 
 
 ## The Landing Loop
 
-This skill is step 02 of the Landing Loop: 01 Decide (`bet-portfolio-review`), 02 Spec (this skill), 03 Build (eval-kit, cost-budget-check), 04 Learn (did-it-land), 05 Report (the Leader Report). All of them read one landing brief and write one project file per project, `landing/<bet-slug>.json` (schema `landing-loop/1`). This skill writes only `spec`: the verdict, the counts, the holds and notes with their lines, the source, and the brief's target as a figure. Cost figures (tokens per task, price per token) belong to cost-budget-check, and brief completeness to `landing_brief.py`: this skill calls the parser and adds no check of its own on the brief's parts. Every figure carries `value`, `unit`, `source` (the spec and line), `window` and `as_of`. A new project file also gets the schema, the project and the brief's path and SHA-256; an existing project file's other keys are never touched. The verdict is pass or hold; no status word is written, because nothing has shipped.
+This skill is step 02 of the Landing Loop: 01 Decide (`bet-portfolio-review`), 02 Spec (this skill), 03 Build (eval-kit, cost-budget-check), 04 Learn (did-it-land), 05 Report (the Leader Report). All of them read one landing brief and write one project file per project, `landing/<bet-slug>.json` (schema `landing-loop/1`). This skill writes only `spec`: the verdict, the counts, the holds and notes with their lines, the source, and the brief's target as a figure. Cost figures (tokens per task, price per token) belong to cost-budget-check, and brief completeness to the brief parser: this skill calls the parser and adds no check of its own on the brief's parts. Every figure carries `value`, `unit`, `source` (the spec and line), `window` and `as_of`. A new project file also gets the schema, the project and the brief's path and SHA-256; an existing project file's other keys are never touched. The verdict is pass or hold; no status word is written, because nothing has shipped.
 
 ## The landing brief
 

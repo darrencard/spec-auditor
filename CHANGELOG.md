@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.7 (2026-12-03)
+
+- `scripts/landing_brief.py` is deleted. The Linear reader is re-copied from the Leader Report v0.11.2 (commit 3f1b69e, pinned on its own line in `VENDORED.json`), which reads briefs with `scripts/landing_engine/` when it sits beside it. One brief parser in this skill. The other Leader Report files stay at their pinned commit. Test: no parser copy, and the Linear reader uses the engine's.
+- No output change.
+
 ## 0.3.6 (2026-12-03)
 
 - The brief parser and the loop record come from landing-engine (github.com/darrencard/landing-engine, 0.1.1 at 1dd7f84), copied unchanged into `scripts/landing_engine/` by its `tools/sync.py` and pinned by sha256 in `VENDORED.json`, which moves from `scripts/` to the skill folder like the other loop skills. The `spec` key is written by the engine's `write_at`, so `--landing` still names any folder. Step 3 of the one-engine plan.
