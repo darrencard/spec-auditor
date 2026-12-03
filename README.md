@@ -81,11 +81,11 @@ Step 02, Spec. Eleven skills, the [Product & Technology Leader Report](https://g
 
 - `spec_audit.py audit` runs every check in code and sets the verdict: hold if any finding holds.
 - `spec_audit.py quotes` rejects any note the model adds whose quote is not word for word on the line it cites, or whose numbers are not in that quote.
-- The brief parser and the loop record come from landing-engine, copied unchanged into `scripts/landing_engine/` and pinned by commit and SHA-256 in `VENDORED.json`. The Linear, Notion and Drive readers and the page template's stylesheet are unchanged copies from the Leader Report, pinned in the same file, as is `scripts/vendor/svgkit.py` from landing-loop. `scripts/landing_brief.py` stays only because the Linear reader imports it. A spec that passes has a brief the Report can read after launch.
+- The brief parser and the loop record come from landing-engine, copied unchanged into `scripts/landing_engine/` and pinned by commit and SHA-256 in `VENDORED.json`. The Linear, Notion and Drive readers and the page template's stylesheet are unchanged copies from the Leader Report, pinned in the same file, as is `scripts/vendor/svgkit.py` from landing-loop. The Linear reader (Leader Report v0.11.2) reads briefs with the same engine parser. A spec that passes has a brief the Report can read after launch.
 - Local only: standard library Python, no network calls.
 
 ## Status
 
-v0.3.6. Tested on the Acme fixtures in `evals/` (Acme is an invented company; every figure is illustrative) and run once on 3 real internal specs, which cut 5 false holds from the keyword checks. Not yet run on another team's specs. Reads Markdown, plain text and HTML exports; not `.docx` or PDF. MIT licensed.
+v0.3.7. Tested on the Acme fixtures in `evals/` (Acme is an invented company; every figure is illustrative) and run once on 3 real internal specs, which cut 5 false holds from the keyword checks. Not yet run on another team's specs. Reads Markdown, plain text and HTML exports; not `.docx` or PDF. MIT licensed.
 
 Claude and Claude Code are trademarks of Anthropic, PBC. These skills are independent and not affiliated with or endorsed by Anthropic.
