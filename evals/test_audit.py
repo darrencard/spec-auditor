@@ -26,18 +26,18 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(SCRIPTS / "vendor"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import landing_brief  # noqa: E402
 import loop  # noqa: E402
 import render  # noqa: E402
 import sources  # noqa: E402
 import spec_audit as sa  # noqa: E402
 import svgkit  # noqa: E402
+from landing_engine import brief as landing_brief  # noqa: E402
 
 AS_OF = datetime.date(2026, 11, 26)
 GOOD = FIXTURES / "acme-good-spec.md"
 GOOD_HTML = FIXTURES / "acme-good-spec-gdocs.html"
 WEAK = FIXTURES / "acme-weak-spec.md"
-# landing_brief.py is copied unchanged from product-engineering-update v0.11.0 (skills/landing-brief/scripts).
+# landing_brief.py is copied unchanged from product-engineering-update v0.11.0 (skills/landing-brief/scripts), kept only for from_linear.py.
 LANDING_BRIEF_SHA256 = "2d13573543c74ebe1bf001b97287287474a0ec298f34709a1bbfc643be051948"
 
 BRIEF = """# Spec
@@ -356,12 +356,27 @@ class Output(unittest.TestCase):
 
 class Vendored(unittest.TestCase):
     def test_every_vendored_file_matches_its_pinned_hash(self):
-        pins = json.loads((SCRIPTS / "VENDORED.json").read_text(encoding="utf-8"))
+        pins = json.loads((SCRIPTS.parent / "VENDORED.json").read_text(encoding="utf-8"))
         self.assertRegex(pins["commit"], r"^[0-9a-f]{40}$")
         self.assertEqual(pins["files"]["scripts/landing_brief.py"]["sha256"], LANDING_BRIEF_SHA256)
         for rel, pin in pins["files"].items():
             digest = hashlib.sha256((SCRIPTS.parent / rel).read_bytes()).hexdigest()
             self.assertEqual(digest, pin["sha256"], f"{rel} changed. Copy it again from the Leader Report at a pinned commit and update VENDORED.json.")
+
+    def test_engine_matches_its_landing_engine_pin(self):
+        # Every skill in the loop pins the same engine, so the brief and the record are read one way.
+        pin = json.loads((SCRIPTS.parent / "VENDORED.json").read_text(encoding="utf-8"))["landing-engine"]
+        self.assertRegex(pin["commit"], r"^[0-9a-f]{40}$")
+        on_disk = {f"scripts/landing_engine/{p.name}" for p in (SCRIPTS / "landing_engine").glob("*.py")}
+        self.assertEqual(set(pin["files"]), on_disk, "run landing-engine tools/sync.py")
+        for rel, info in pin["files"].items():
+            self.assertEqual(hashlib.sha256((SCRIPTS.parent / rel).read_bytes()).hexdigest(), info["sha256"], f"{rel} changed; never edit it here")
+
+    def test_only_the_collector_imports_the_old_parser_copy(self):
+        for p in SCRIPTS.glob("*.py"):
+            if p.name in ("from_linear.py", "landing_brief.py"):
+                continue
+            self.assertNotRegex(p.read_text(encoding="utf-8"), r"^\s*import landing_brief\b", p.name)
 
     def test_good_fixture_brief_is_accepted_by_landing_brief(self):
         brief = landing_brief.parse(GOOD.read_text(encoding="utf-8"))
@@ -678,7 +693,7 @@ class Page(unittest.TestCase):
         self.assertEqual(render.plain_title("PRD: Quote drafting assistant"), "Build plan: Quote drafting assistant")
 
     def test_svgkit_matches_its_landing_loop_pin(self):
-        pin = json.loads((SCRIPTS / "VENDORED.json").read_text(encoding="utf-8"))["landing-loop"]
+        pin = json.loads((SCRIPTS.parent / "VENDORED.json").read_text(encoding="utf-8"))["landing-loop"]
         self.assertEqual(pin["commit"], "78784efd2ecd5282f6ec264e545ce2075e459be2")
         self.assertEqual(set(pin["files"]), {"scripts/vendor/svgkit.py"})
         for rel, info in pin["files"].items():

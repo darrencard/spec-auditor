@@ -1,0 +1,83 @@
+{
+  "source": "https://github.com/darrencard/product-engineering-update",
+  "commit": "366da9bfede540ec19e9164ad5ad17ce28c1d06b",
+  "note": "Copied unchanged with git show <commit>:<path>. evals/test_audit.py checks every hash. To update, copy again from a new commit and change both.",
+  "files": {
+    "scripts/landing_brief.py": {
+      "from": "skills/product-engineering-update/scripts/landing_brief.py",
+      "sha256": "2d13573543c74ebe1bf001b97287287474a0ec298f34709a1bbfc643be051948",
+      "kept_for": "scripts/from_linear.py, which imports it as a sibling. This skill's own code reads briefs through scripts/landing_engine/."
+    },
+    "scripts/from_linear.py": {
+      "from": "skills/product-engineering-update/scripts/from_linear.py",
+      "sha256": "0aea681e00c2ab15e37031d058ad4b81e5cea25c2da25a47dfc4138e481b922d"
+    },
+    "scripts/from_notion.py": {
+      "from": "skills/product-engineering-update/scripts/from_notion.py",
+      "sha256": "bcd395fe1bc0596180d1912a9e9062c8b9c520fa1af26694ca9e686bcfc1fa82"
+    },
+    "scripts/from_gdrive.py": {
+      "from": "skills/product-engineering-update/scripts/from_gdrive.py",
+      "sha256": "05e9a13a063dbdb44d5f9421e8547c0c674fee121f6c7c897df68cc352b62bd7"
+    },
+    "scripts/collect.py": {
+      "from": "skills/product-engineering-update/scripts/collect.py",
+      "sha256": "f58d3cd6db1fc7a5e73441618ed94460189aeb724be1c42934313d23d5bd93c4"
+    },
+    "scripts/convert.py": {
+      "from": "skills/product-engineering-update/scripts/convert.py",
+      "sha256": "f1d055c02e29c67690f3caac7b7eb3213afab20042ff78a8080ebf172b183a55"
+    },
+    "assets/template.html": {
+      "from": "skills/product-engineering-update/assets/template.html",
+      "sha256": "e5740431ab5269606709d352d3d253325df740830e8316f06478873e71d430d0"
+    }
+  },
+  "landing-loop": {
+    "source": "https://github.com/darrencard/landing-loop",
+    "commit": "78784efd2ecd5282f6ec264e545ce2075e459be2",
+    "note": "Copied unchanged from tools/svgkit.py (see tools/SVGKIT.md there). Never edit it here.",
+    "files": {
+      "scripts/vendor/svgkit.py": {
+        "from": "tools/svgkit.py",
+        "sha256": "ceb6a0b094d4d5291f22d62ed6d9f528f955ec4599478306a0c2187152febf6d"
+      }
+    }
+  },
+  "landing-engine": {
+    "repository": "https://github.com/darrencard/landing-engine",
+    "commit": "1dd7f84b500301067642cafcddc3b50aae85cef1",
+    "version": "0.1.1",
+    "rule": "Copied unchanged by landing-engine tools/sync.py. Never edit these files here; run the sync again from a newer commit.",
+    "files": {
+      "scripts/landing_engine/__init__.py": {
+        "from": "landing_engine/__init__.py",
+        "sha256": "9c850ee0e1a4c4a9912fac24f6166a4163fed29d4739719f186f846a3b778cde"
+      },
+      "scripts/landing_engine/__main__.py": {
+        "from": "landing_engine/__main__.py",
+        "sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e"
+      },
+      "scripts/landing_engine/brief.py": {
+        "from": "landing_engine/brief.py",
+        "sha256": "ebb7050692d36c2be24bbe0aff06df53209d2d9f6d42bd69549ae8756b47b499"
+      },
+      "scripts/landing_engine/checks.py": {
+        "from": "landing_engine/checks.py",
+        "sha256": "a7d6a03173c48ad87c3d73a230d8e3a1a47035ad502aa107d90c9478fe74b00d"
+      },
+      "scripts/landing_engine/cli.py": {
+        "from": "landing_engine/cli.py",
+        "sha256": "7615686745519fa1d9aad238489c9130a090f4086376ae03abc16c1085bea20c"
+      },
+      "scripts/landing_engine/record.py": {
+        "from": "landing_engine/record.py",
+        "sha256": "87eb79068a1795e9da6ce5974e4644500ffc4b590d2d0538b3a0cdfa456fe247"
+      },
+      "scripts/landing_engine/status.py": {
+        "from": "landing_engine/status.py",
+        "sha256": "09d38e60627fbb131f9b9629024a8624dc524989815775061652bf5522b48c3d"
+      }
+    }
+  }
+}

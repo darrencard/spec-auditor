@@ -14,7 +14,7 @@ Input: Markdown (.md), plain text (.txt), or an HTML export (.html, .htm) such a
 "HTML". HTML is turned into plain lines first; every line number refers to that text, which `text` prints.
 
 The checks, each run in code:
-  brief        the landing brief, checked by the vendored parser (scripts/landing_brief.py) and nothing else: each
+  brief        the landing brief, checked by landing-engine's parser (scripts/landing_engine/brief.py) and nothing else: each
                problem it lists (a missing problem, bar, date, non-goals or cost line, a bar that is not one number)
                is one hold. Brief completeness has one owner in the Landing Loop; this script adds no list of its own
   date         the brief's By date is not before --as-of
@@ -55,12 +55,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import landing_brief  # noqa: E402  (vendored unchanged from the Leader Report; see VENDORED.json)
 import loop  # noqa: E402
 import render  # noqa: E402
 import sources  # noqa: E402
+from landing_engine import brief as landing_brief  # noqa: E402  (landing-engine, vendored unchanged; see VENDORED.json)
 
-VERSION = "0.3.5"
+VERSION = "0.3.6"
 # A spec is tens of pages at most. Anything larger is not one.
 MAX_CHARS = 400_000
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")

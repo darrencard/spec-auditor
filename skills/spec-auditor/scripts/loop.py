@@ -9,27 +9,18 @@ is pass or hold, set in code; no status word (landed, watch, stalled) is written
 from __future__ import annotations
 
 import hashlib
-import json
-import os
 import re
-import tempfile
 from pathlib import Path
 from typing import Any
 
-import landing_brief
+from landing_engine import brief as landing_brief  # landing-engine, vendored unchanged; see VENDORED.json
+from landing_engine import record as loop_record
+from landing_engine.record import SCHEMA, figure  # noqa: F401  (the shared record rules)
+from landing_engine.record import RecordError as LoopError
 
-SCHEMA = "landing-loop/1"
 CURRENCY = {"$": "USD", "£": "GBP", "€": "EUR"}
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
 Json = dict[str, Any]
-
-
-class LoopError(ValueError):
-    """A loop record that cannot be written without breaking another skill's key."""
-
-
-def figure(value: float | int, unit: str, source: str, start: str, end: str, as_of: str) -> Json:
-    return {"value": value, "unit": unit, "source": source, "window": {"from": start, "to": end}, "as_of": as_of}
 
 
 def brief_figures(text: str, where: str, lines: dict[str, int], as_of: str) -> Json:
@@ -73,27 +64,9 @@ def spec_key(report: Json, source: Json, brief: Json, as_of: str) -> Json:
 
 
 def write(folder: Path, bet: str, spec: Json, spec_file: Path) -> Path:
-    """Set the spec key of folder/<bet>.json, keeping every other key as it was. Written atomically."""
+    """Set the spec key of folder/<bet>.json, keeping every other key as it was, through landing-engine's record writer.
+    A new record gets schema and bet only; the top-level brief is left to the step that owns it."""
     if not SLUG.match(bet):
         raise LoopError(f"the bet slug {bet!r} must be lower-case letters, digits and hyphens, such as quote-drafting-assistant.")
-    path = folder / f"{bet}.json"
-    if path.exists():
-        try:
-            record = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
-            raise LoopError(f"cannot read {path} ({e}). Nothing was written; fix or move the file first.") from None
-        if not isinstance(record, dict) or record.get("schema") != SCHEMA:
-            raise LoopError(f"{path} is not a {SCHEMA} record. Nothing was written.")
-        if record.get("bet") != bet:
-            raise LoopError(f"{path} is for the bet {record.get('bet')!r}, not {bet!r}. Nothing was written.")
-    else:
-        record = {"schema": SCHEMA, "bet": bet}
-    record["spec"] = {**spec, "brief_file": {"path": str(spec_file), "sha256": hashlib.sha256(spec_file.read_bytes()).hexdigest()}}
-    folder.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=folder, prefix=f".{bet}.", suffix=".json")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(record, f, indent=2, ensure_ascii=False)
-        f.write("\n")
-    os.chmod(tmp, 0o644)  # mkstemp makes the file private; a loop record is shared with the other skills
-    os.replace(tmp, path)
-    return path
+    value = {**spec, "brief_file": {"path": str(spec_file), "sha256": hashlib.sha256(spec_file.read_bytes()).hexdigest()}}
+    return loop_record.write_at(folder / f"{bet}.json", bet, "spec", value)

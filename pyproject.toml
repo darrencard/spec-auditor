@@ -1,6 +1,6 @@
 [project]
 name = "spec-auditor"
-version = "0.3.5"
+version = "0.3.6"
 description = "A skill that audits a PRD or spec against its landing brief and a checklist."
 requires-python = ">=3.11"
 # Standard library only, on purpose: the scripts run inside sandboxes that cannot install packages.
@@ -17,6 +17,8 @@ extend-exclude = [
   "skills/spec-auditor/scripts/from_gdrive.py",
   "skills/spec-auditor/scripts/collect.py",
   "skills/spec-auditor/scripts/convert.py",
+  # landing-engine, copied byte for byte by its tools/sync.py at the commit in VENDORED.json.
+  "skills/spec-auditor/scripts/landing_engine",
   # svgkit, copied byte for byte from landing-loop at the commit in VENDORED.json.
   "skills/spec-auditor/scripts/vendor",
 ]
